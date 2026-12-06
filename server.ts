@@ -401,7 +401,7 @@ function getMethodLabel(method: PaymentMethodId): string {
   return labels[method] || 'bKash';
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
@@ -910,6 +910,12 @@ async function startServer() {
     res.json({ plan });
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
+
   // Vite middleware in dev / static dist in prod
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -932,4 +938,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
