@@ -1,0 +1,6 @@
+{
+  "name": "BitCoin Pro",
+  "description": "Invest in Bitcoin & Grow Your Wealth — Deposit, Trade and Earn Daily Profit with Flexible Plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
